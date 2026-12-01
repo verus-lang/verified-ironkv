@@ -90,7 +90,7 @@ impl<MT> SingleDelivery<MT> {
                         num_packets_acked: pkt.msg.arrow_Ack_ack_seqno(),
                         un_acked: truncate_un_ack_list(old_ack_state.un_acked, pkt.msg.arrow_Ack_ack_seqno()),
                         .. old_ack_state};
-                post =~= Self{ send_state: pre.send_state.insert(pkt.src, new_ack_state), ..post }
+                post =~= Self{ send_state: pre.send_state.insert(pkt.src, new_ack_state), ..pre }
             } else {
                 post == pre
             }

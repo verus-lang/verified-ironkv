@@ -131,7 +131,7 @@ pub open spec(checked) fn receive_packet(pre: AbstractHostState, post: AbstractH
               } else {
                   post.received_packet is None
               }
-           &&& post == AbstractHostState {sd: post.sd, received_packet: post.received_packet, ..post} // Nothing else changes
+           &&& post == AbstractHostState {sd: post.sd, received_packet: post.received_packet, ..pre} // Nothing else changes
        }
     ||| {
            // internal buffer full or okay to ignore packets; drop this message and wait for it to be retransmitted.
